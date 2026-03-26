@@ -16,7 +16,7 @@ CREATE TABLE sk_goods (
     goods_name VARCHAR(16) DEFAULT NULL,
     goods_title VARCHAR(64) DEFAULT NULL,
     goods_img VARCHAR(64) DEFAULT NULL,
-    goods_detail LONGTEXT DEFAULT NULL,
+    goods_detail CLOB DEFAULT NULL,
     goods_price DECIMAL(10,2) DEFAULT '0.00',
     goods_stock INT DEFAULT 0
 );
@@ -41,8 +41,8 @@ CREATE TABLE order_info (
     goods_name VARCHAR(16) DEFAULT NULL,
     goods_count INT DEFAULT 0,
     goods_price DECIMAL(10,2) DEFAULT '0.00',
-    order_channel TINYINT DEFAULT 0 COMMENT '1-pc,2-android,3-ios',
-    status TINYINT DEFAULT 0 COMMENT '0-new unpaid,1-paid,2-shipped,3-received,4-refunded,5-closed',
+    order_channel TINYINT DEFAULT 0,
+    status TINYINT DEFAULT 0,
     create_date TIMESTAMP DEFAULT NULL,
     pay_date TIMESTAMP DEFAULT NULL
 );
@@ -53,7 +53,7 @@ CREATE TABLE seckill_order (
     user_id BIGINT DEFAULT NULL,
     order_id BIGINT DEFAULT NULL,
     goods_id BIGINT DEFAULT NULL,
-    UNIQUE KEY u_uid_gid (user_id, goods_id)
+    CONSTRAINT u_uid_gid UNIQUE (user_id, goods_id)
 );
 
 -- Insert test data

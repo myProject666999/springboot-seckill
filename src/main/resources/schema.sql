@@ -53,7 +53,7 @@ CREATE TABLE seckill_order (
     user_id BIGINT DEFAULT NULL,
     order_id BIGINT DEFAULT NULL,
     goods_id BIGINT DEFAULT NULL,
-    UNIQUE KEY u_uid_gid (user_id, goods_id)
+    CONSTRAINT u_uid_gid UNIQUE (user_id, goods_id)
 );
 
 -- Insert test data
